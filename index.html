@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>CSS TRANSFORM VISUALIZER</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <style>
+             :root {--font-color: rgb(200,200,200);}
+             body { font-size: 15px; font-family:monospace; color: var(--font-color); padding:0; margin: 0;  
+                    background:linear-gradient(30deg, black 20%, forestgreen 50%, black 80%); }
+            .code {float: left; width: 20%; background: rgba(10,10,10,0.8); z-index: 999; min-height: 100vh; overflow: auto;}
+            .container { width: 50%; height: 100%; float: left; }
+            .element {width: 300px; height: 300px; margin: 0 auto;  margin-top: 20%; /* border: 10px solid limegreen; */ transition-duration: 0.5s; 
+                        box-shadow: 0 0 20px black; background:linear-gradient(30deg, lime, forestgreen, black);z-index: 1; padding: 10px;} 
+            .in-element {width: 300px; height: 300px;  background: forestgreen;  z-index: 2;}
+            .element:hover {/*border: 10px solid lime;*/ }
+            .ranges {z-index: 999; width: 30%; float: left; height: 100vh; background: rgba(10,10,10,0.8); overflow: auto;} 
+            
+            h1 {color: limegreen; font-size: 22px; }
+            h3 {color: var(--font-color); font-size: 14px;}
+            h4 {color: var(--font-color); font-size: 12px;}
+            p {font-size: 12px; color: limegreen;}
+            button {background: black; color: var(--font-color); cursor: pointer; border:1px solid rgb(20,20,20); padding: 4px; width: 100px;}
+            .resetAll {width: 160px;  margin-top: 10px; margin-bottom: 10px; margin-left: 20px;}
+            .main {text-align: left; width: 80%; margin-left: 5%; ; margin-top: 30px; 
+                  z-index: 9999; border: 1px solid rgb(60,60,60); border-radius: 8px; padding: 4%; padding-top: 16px; margin-bottom: 30px;} 
+            input {width: 100%; background-color: transparent;}
+            input::-moz-range-track{background: rgb(90,90,90); height: 14px;}
+            input::-moz-range-thumb {width: 14px;height: 14px;background: limegreen;border: 0;border-radius: 0px;cursor: pointer;}
+            input::-ms-track{background: rgb(90,90,90); height: 14px;}
+            input::-ms-thumb {width: 14px;height: 14px;background: limegreen;border: 0;border-radius: 0px;cursor: pointer;}
+            input::-webkit-slider-runnable-track{background: rgb(90,90,90); height: 14px;}
+            input::-webkit-slider-thumb {width: 14px;height: 14px;background: limegreen;border: 0;border-radius: 0px;cursor: pointer;}
+            
+        </style>
+    </head>
+   <body>
+        
+       <div class="code">
+           <div class="main">
+               <h1>CSS output</h1>
+               <h3>You can copy it and use in your code</h3>
+               <br /><!-- comment -->
+               
+               <div style="border-top: 1px solid rgb(60,60,60); width: 100%;"></div>
+               <br />
+               <br />
+               element { 
+               <div style="margin-left: 30px; margin-top: 4px;">
+                   <span class="spanOrigin">transform-origin: center center; </span><br />
+                   <span class="span"></span>
+               </div>
+                   
+               }
+               
+               
+           </div>
+           
+           <button class="resetAll">Reset all styles</button>
+           
+       </div>
+       <div class="container"> 
+           <div class="element">
+               <div class="in-element">
+               </div>    
+           </div>
+       </div> 
+       <div class="ranges"> 
+           
+           <div class="main">
+               <h1>CSS Transform functions tool</h1>
+               <h3>Change input values and see effects</h3>
+               <div style="border-top: 1px solid rgb(60,60,60); width: 100%;"></div>
+               
+               <button class="resetAll">Reset all styles</button>
+               <br />
+               
+               <h4>Scale</h4>
+               <p class="scaleValue">Actual Value: 1</p>
+               <input type="range" min="0.2" max="2" step="0.1" class="scale" id="scale"/>
+               <button class="scaleReset">Reset</button>
+               
+               <h4>Rotate</h4>
+               <p class="rotateValue">Actual Value: 0deg</p>
+               <input type="range" min="0" max="360" step="1" class="rotate" id="rotate"/>
+               <button class="rotateReset">Reset</button>
+               
+               <h4>Transform Origin</h4>
+               <p class="TOValue">Actual Value: center center</p>
+               <h4>x:</h4>
+               <input type="range" min="0" max="100" step="1" class="TOX" id="TOX"/>
+               <h4>y:</h4>
+               <input type="range" min="0" max="100" step="1" class="TOY" id="TOY"/>
+               <button class="TOReset">Reset</button>
+               
+               <h4>Translate X</h4>
+               <p class="translateXValue">Actual Value: 0px</p>
+               <input type="range" min="-300" max="300" step="1" class="translateX" id="translatex"/>
+               <button class="translateXReset">Reset</button>
+               
+               <h4>Translate Y</h4>
+               <p class="translateYValue">Actual Value: 0px</p>
+               <input type="range" min="-300" max="300" step="1" class="translateY" id="translatey"/>
+               <button class="translateYReset">Reset</button>
+               
+               <h4>Skew X</h4>
+               <p class="skewXValue">Actual Value: 0deg</p>
+               <input type="range" min="0" max="360" step="1" class="skewX" id="skewx"/>
+               <button class="skewXReset">Reset</button>
+               
+               <h4>Skew Y</h4>
+               <p class="skewYValue">Actual Value: 0deg</p>
+               <input type="range" min="0" max="360" step="1" class="skewY" id="skewy"/>
+               <button class="skewYReset">Reset</button>
+               
+               
+               
+                
+                
+                
+                
+           </div>
+           
+       </div> 
+       
+        <script>
+     
+    const element = document.querySelector(".element");
+    const span = document.querySelector(".span");
+    const spanOrigin = document.querySelector(".spanOrigin");
+    const resetAll = document.querySelectorAll(".resetAll");
+    
+    const scaleInput = document.querySelector(".scale");
+    const scaleValue = document.querySelector(".scaleValue");
+    const scaleReset = document.querySelector(".scaleReset");
+    scaleInput.value = 1;
+    
+    const rotateInput = document.querySelector(".rotate");
+    const rotateValue = document.querySelector(".rotateValue");
+    const rotateReset = document.querySelector(".rotateReset");
+    rotateInput.value = 0;
+    
+    const translateXInput = document.querySelector(".translateX");
+    const translateXValue = document.querySelector(".translateXValue");
+    const translateXReset = document.querySelector(".translateXReset");
+    translateXInput.value = 0;
+    
+    const translateYInput = document.querySelector(".translateY");
+    const translateYValue = document.querySelector(".translateYValue");
+    const translateYReset = document.querySelector(".translateYReset");
+    translateYInput.value = 0;
+    
+    const skewXInput = document.querySelector(".skewX");
+    const skewXValue = document.querySelector(".skewXValue");
+    const skewXReset = document.querySelector(".skewXReset");
+    skewXInput.value = 0;
+    
+    const skewYInput = document.querySelector(".skewY");
+    const skewYValue = document.querySelector(".skewYValue");
+    const skewYReset = document.querySelector(".skewYReset");
+    skewYInput.value = 0;
+    
+    const TOXInput = document.querySelector(".TOX");
+    const TOYInput = document.querySelector(".TOY");
+    const TOValue = document.querySelector(".TOValue");
+    const TOReset = document.querySelector(".TOReset");
+    TOXInput.value = 50;
+    TOYInput.value = 50;
+    
+    let actualTransformData = {};
+    let actualTransformOriginData = {
+        x: 50,
+        y: 50
+    };
+  
+   //////////////////////SCALE:
+    
+    scaleInput.addEventListener("input", (e) => {
+          
+          //dodanie wartości scale:
+          actualTransformData.scale = "scale(" + scaleInput.value + ")";
+          
+          //dodanie stylu do elementu:
+          let style = "";
+          for(let key in actualTransformData){
+              style = style + " " + actualTransformData[key];
+          }
+
+          element.style.transform = style;
+          
+          //wyświetlenie aktualnej wartości na suwaku:
+          scaleValue.innerText = "Actual Value: " + scaleInput.value;
+          //wyświetlenie całego kodu w lewym panelu:
+          
+           if(style.length > 0){
+              span.innerText = "transform: " + style + ");";
+          }
+          else{
+              span.innerText = "";
+          }
+          
+    });
+    
+    
+    
+    const scaleResetFunction = (e) => {
+  
+        //potrzebne usuniecie własciwosci ob a nie tylko ustawienie na "" bo w transform wazna jest kolejnosc polecen:
+        delete actualTransformData.scale;
+        
+        //dodanie stylu do elementu:
+        let style = "";
+          for(let key in actualTransformData){
+              style = style + " " + actualTransformData[key];
+          }
+
+          element.style.transform = style;
+          
+        scaleValue.innerText = "Actual Value: " + 1;
+        scaleInput.value = 1;
+         if(style.length > 0){
+              span.innerText = "transform: " + style + ");";
+          }else{
+              span.innerText = "";
+          }
+        
+    };
+    
+    
+    
+    
+    ///////////////////////ROTATE:
+    
+  rotateInput.addEventListener("input", (e) => {
+          
+          //dodanie wartości rotate:
+          actualTransformData.rotate = "rotate(" + rotateInput.value + "deg)";
+          
+          //dodanie stylu do elementu:
+          let style = "";
+          for(let key in actualTransformData){
+              style = style + " " + actualTransformData[key];
+          }
+
+          element.style.transform = style;
+          
+          //wyświetlenie aktualnej wartości na suwaku:
+          rotateValue.innerText = "Actual Value: " + rotateInput.value;
+          //wyświetlenie całego kodu w lewym panelu:
+          if(style.length > 0){
+              span.innerText = "transform: " + style + ");";
+          }else{
+              span.innerText = "";
+          }
+          
+          
+    });
+    
+    
+     
+    const rotateResetFunction = (e) => {
+  
+        //potrzebne usuniecie własciwosci ob a nie tylko ustawienie na "" bo w transform wazna jest kolejnosc polecen:
+        delete actualTransformData.rotate;
+        
+        //dodanie stylu do elementu:
+        let style = "";
+          for(let key in actualTransformData){
+              style = style + " " + actualTransformData[key];
+          }
+
+          element.style.transform = style;
+          
+        rotateValue.innerText = "Actual Value: " + 0;
+        rotateInput.value = 0;
+         if(style.length > 0){
+              span.innerText = "transform: " + style + ");";
+          }else{
+              span.innerText = "";
+          }
+        
+    };
+   
+   
+   
+   
+    ///////////////////////TRANSLATE X:
+    
+  translateXInput.addEventListener("input", (e) => {
+          
+          //dodanie wartości:
+          actualTransformData.translatex = "translateX(" + translateXInput.value + "px)";
+          
+          //dodanie stylu do elementu:
+          let style = "";
+          for(let key in actualTransformData){
+              style = style + " " + actualTransformData[key];
+          }
+
+          element.style.transform = style;
+          
+          //wyświetlenie aktualnej wartości na suwaku:
+          translateXValue.innerText = "Actual Value: " + translateXInput.value;
+          
+          //wyświetlenie całego kodu w lewym panelu:
+          if(style.length > 0){
+              span.innerText = "transform: " + style + ");";
+          }else{
+              span.innerText = "";
+          }
+          
+          
+    });
+    
+    
+     
+    const translateXResetFunction = (e) => {
+  
+        //potrzebne usuniecie własciwosci ob a nie tylko ustawienie na "" bo w transform wazna jest kolejnosc polecen:
+        delete actualTransformData.translatex;
+        
+        //dodanie stylu do elementu:
+        let style = "";
+          for(let key in actualTransformData){
+              style = style + " " + actualTransformData[key];
+          }
+
+          element.style.transform = style;
+          
+        translateXValue.innerText = "Actual Value: " + 0;
+        translateXInput.value = 0;
+         if(style.length > 0){
+              span.innerText = "transform: " + style + ");";
+          }else{
+              span.innerText = "";
+          }
+        
+    };
+    
+    
+    
+    
+    
+    ///////////////////////TRANSLATE Y:
+    
+  translateYInput.addEventListener("input", (e) => {
+          
+          //dodanie wartości:
+          actualTransformData.translatey = "translateY(" + translateYInput.value + "px)";
+          
+          //dodanie stylu do elementu:
+          let style = "";
+          for(let key in actualTransformData){
+              style = style + " " + actualTransformData[key];
+          }
+
+          element.style.transform = style;
+          
+          //wyświetlenie aktualnej wartości na suwaku:
+          translateYValue.innerText = "Actual Value: " + translateYInput.value;
+          
+          //wyświetlenie całego kodu w lewym panelu:
+          if(style.length > 0){
+              span.innerText = "transform: " + style + ");";
+          }else{
+              span.innerText = "";
+          }
+          
+          
+    });
+    
+    
+     
+    const translateYResetFunction = (e) => {
+  
+        //potrzebne usuniecie własciwosci ob a nie tylko ustawienie na "" bo w transform wazna jest kolejnosc polecen:
+        delete actualTransformData.translatey;
+        
+        //dodanie stylu do elementu:
+        let style = "";
+          for(let key in actualTransformData){
+              style = style + " " + actualTransformData[key];
+          }
+
+          element.style.transform = style;
+          
+        translateYValue.innerText = "Actual Value: " + 0;
+        translateYInput.value = 0;
+         if(style.length > 0){
+              span.innerText = "transform: " + style + ");";
+          }else{
+              span.innerText = "";
+          }
+        
+    };
+    
+    
+    
+    
+      ///////////////////////SKEW X:
+    
+  skewXInput.addEventListener("input", (e) => {
+          
+          //dodanie wartości rotate:
+          actualTransformData.skewx = "skewX(" + skewXInput.value + "deg)";
+          
+          //dodanie stylu do elementu:
+          let style = "";
+          for(let key in actualTransformData){
+              style = style + " " + actualTransformData[key];
+          }
+
+          element.style.transform = style;
+          
+          //wyświetlenie aktualnej wartości na suwaku:
+          skewXValue.innerText = "Actual Value: " + skewXInput.value;
+          //wyświetlenie całego kodu w lewym panelu:
+          if(style.length > 0){
+              span.innerText = "transform: " + style + ");";
+          }else{
+              span.innerText = "";
+          }
+          
+          
+    });
+    
+    
+     
+    const skewXResetFunction = (e) => {
+  
+        //potrzebne usuniecie własciwosci ob a nie tylko ustawienie na "" bo w transform wazna jest kolejnosc polecen:
+        delete actualTransformData.skewx;
+        
+        //dodanie stylu do elementu:
+        let style = "";
+          for(let key in actualTransformData){
+              style = style + " " + actualTransformData[key];
+          }
+
+          element.style.transform = style;
+          
+        skewXValue.innerText = "Actual Value: " + 0;
+        skewXInput.value = 0;
+         if(style.length > 0){
+              span.innerText = "transform: " + style + ");";
+          }else{
+              span.innerText = "";
+          }
+        
+    };
+   
+   
+   
+      ///////////////////////SKEW Y:
+    
+  skewYInput.addEventListener("input", (e) => {
+          
+          //dodanie wartości rotate:
+          actualTransformData.skewy = "skewY(" + skewYInput.value + "deg)";
+          
+          //dodanie stylu do elementu:
+          let style = "";
+          for(let key in actualTransformData){
+              style = style + " " + actualTransformData[key];
+          }
+
+          element.style.transform = style;
+          
+          //wyświetlenie aktualnej wartości na suwaku:
+          skewYValue.innerText = "Actual Value: " + skewYInput.value;
+          //wyświetlenie całego kodu w lewym panelu:
+          if(style.length > 0){
+              span.innerText = "transform: " + style + ");";
+          }else{
+              span.innerText = "";
+          }
+          
+          
+    });
+    
+    
+    
+    
+   const skewYResetFunction = (e) => {
+       
+       //potrzebne usuniecie własciwosci ob a nie tylko ustawienie na "" bo w transform wazna jest kolejnosc polecen:
+        delete actualTransformData.skewy;
+        
+        //dodanie stylu do elementu:
+        let style = "";
+          for(let key in actualTransformData){
+              style = style + " " + actualTransformData[key];
+          }
+
+          element.style.transform = style;
+          
+        skewYValue.innerText = "Actual Value: " + 0;
+        skewYInput.value = 0;
+         if(style.length > 0){
+              span.innerText = "transform: " + style + ");";
+          }else{
+              span.innerText = "";
+          }
+   };
+    
+    
+    
+   
+    
+    
+    ///////////////ORIGIN:
+    
+    TOXInput.addEventListener("input", (e) => {
+          
+      
+          actualTransformOriginData.x = TOXInput.value;
+          
+          //dodanie stylu do elementu:
+          let style = "";
+          for(let key in actualTransformOriginData){
+              if(style === ""){
+               style = style + actualTransformOriginData[key] + "%";   
+              }else{
+               style = style + " " + actualTransformOriginData[key] + "%";
+             }
+          }
+
+          element.style.transformOrigin = style;
+
+          
+          //wyświetlenie aktualnej wartości na suwaku:
+          TOValue.innerText = "Actual Value: x: " + actualTransformOriginData.x + "% y: " + actualTransformOriginData.y + "%" ;
+          //wyświetlenie całego kodu w lewym panelu:
+          if(style.length > 0){
+              spanOrigin.innerText = "transform-origin: " + style + ";";
+          }else{
+              spanOrigin.innerText = "";
+          }
+          
+          
+    });
+    
+    TOYInput.addEventListener("input", (e) => {
+          
+          
+          actualTransformOriginData.y = TOYInput.value;
+          
+          //dodanie stylu do elementu:
+          let style = "";
+          for(let key in actualTransformOriginData){
+              if(style === ""){
+               style = style + actualTransformOriginData[key] + "%";   
+              }else{
+               style = style + " " + actualTransformOriginData[key] + "%";
+             }
+          }
+
+          element.style.transformOrigin = style;
+          
+          
+          //wyświetlenie aktualnej wartości na suwaku:
+          TOValue.innerText = "Actual Value: x: " + actualTransformOriginData.x + "% y: " + actualTransformOriginData.y + "%" ;
+          //wyświetlenie całego kodu w lewym panelu:
+          if(style.length > 0){
+              spanOrigin.innerText = "transform-origin: " + style + ";";
+          }else{
+              spanOrigin.innerText = "";
+          }
+          
+          
+    });
+    
+    const resetOrigin = () => {
+        
+        actualTransformOriginData.x = 50;
+        actualTransformOriginData.y = 50;
+        TOValue.innerText = "Actual Value: x: " + actualTransformOriginData.x + ",% y: " + actualTransformOriginData.y + "%" ;
+        TOYInput.value = actualTransformOriginData.y;
+        TOXInput.value = actualTransformOriginData.x;
+        
+        //dodanie stylu do elementu:
+          let style = "";
+          for(let key in actualTransformOriginData){
+              if(style === ""){
+               style = style + actualTransformOriginData[key] + "%";   
+              }else{
+               style = style + " " + actualTransformOriginData[key] + "%";
+             }
+          }
+
+          element.style.transformOrigin = style;
+          
+          if(style.length > 0){
+              spanOrigin.innerText = "transform-origin: " + style + ";";
+          }else{
+              spanOrigin.innerText = "";
+          }
+    };
+    
+    
+    
+    ////////SEKCJA Z LISTENERAMI USUWANIA:
+    
+    TOReset.addEventListener("click", resetOrigin );
+    skewYReset.addEventListener("click", skewYResetFunction);
+    skewXReset.addEventListener("click", skewXResetFunction);
+    translateYReset.addEventListener("click", translateYResetFunction);
+    translateXReset.addEventListener("click", translateXResetFunction);
+    rotateReset.addEventListener("click", rotateResetFunction);
+    scaleReset.addEventListener("click", scaleResetFunction);
+    
+    //przycisk do zerowania wszystkich styli:
+    for(let r of resetAll){
+        r.addEventListener("click", () => {
+            resetOrigin();
+            skewYResetFunction();
+            skewXResetFunction();
+            translateYResetFunction();
+            translateXResetFunction();
+            rotateResetFunction();
+            scaleResetFunction();
+        });
+    }
+    
+   
+   
+            
+            
+          
+    
+        </script>
+        
+    </body>
+</html>
